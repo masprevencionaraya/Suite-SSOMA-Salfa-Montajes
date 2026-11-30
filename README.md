@@ -29,9 +29,12 @@ salfa-prevencion/
 ├── hombre-maquina/
 │   ├── index.html          # RCO N°6 — Interacción Hombre Máquina
 │   └── vendor/              # jsPDF + jspdf-autotable (vendorizados, sin CDN)
-└── gestion-sitio/
-    ├── index.html          # Check List Gestión del Sitio (SSOMA, orden y aseo)
-    └── vendor/              # jsPDF + jspdf-autotable (vendorizados, sin CDN)
+├── gestion-sitio/
+│   ├── index.html          # Check List Gestión del Sitio (SSOMA, orden y aseo)
+│   └── vendor/              # jsPDF + jspdf-autotable (vendorizados, sin CDN)
+└── solicitud-epp/
+    ├── index.html          # SIM — Solicitud de Pedido Interno de EPP (ABT-BO-PE-001-R001)
+    └── vendor/              # jsPDF (vendorizado, sin CDN)
 ```
 
 ## Apps
@@ -94,6 +97,11 @@ Misma estructura que el resto de la suite: cada ítem SI/NO/N-A + Comentario + E
 Versión digital del formulario SSOMA "Check List Gestión del Sitio" (hoja *Orden y Aseo*, REV 0 · 20/01/2021), con el mismo diseño y estructura que las cartillas RCO. Cabecera con **Obra o contrato** (misma lista desplegable con opción manual) y **Área**, y los 17 elementos originales a inspeccionar (iluminación, extintores, pasillos, vías de tránsito, residuos, acopio, baños químicos, señalización, sustancias peligrosas, bandejas antiderrame, letrero de responsable del área, etc.).
 
 Cada ítem se responde SI/NO/N-A con Comentario, Evidencia y adjunto opcional. Al marcar **NO** se despliega la **acción correctiva** con *Responsable ejecución* y *Fecha* (columnas del formulario original), obligatorias para guardar. Muestra el avance y el **% de cumplimiento** (SI / (SI + NO)), tiene campo de **Observaciones** y dos firmas como en el papel: **Realizó** (nombre, cargo y firma, obligatoria) y **Revisó** (opcional). Cola offline en `localStorage` (`salfa_gestion_sitio_pending`), descarga de informe en PDF y subida automática a Google Drive (archivos `GestionSitio_<obra>_<id>.pdf`).
+
+### 📦 Solicitud de Pedido Interno EPP (SIM) — `/solicitud-epp`
+Versión digital de la planilla SIM "Solicitud de Pedido Interno" (ABT-BO-PE-001-R001, Rev. 01 · 18/06/2024) para pedir EPP a bodega. Cabecera con Centro de Gestión (PEP), Sociedad, Centro de Costo, Almacén, Nombre de Obra, Correlativo y Fecha. Por cada ítem: **Cantidad**, **UM**, **Descripción** y **Actividad en que se ocupará** (se escriben o se eligen de un catálogo de 76 EPP y de las actividades de pedidos anteriores), **Fecha requerida**, **Imputación**, **Nº SOLPED (SAP)** y **Nº Pedido de Compras**. Botones para actualizar a hoy la fecha de la solicitud y de las firmas, y para aplicar una misma fecha requerida a todos los ítems.
+
+El borrador se guarda en `localStorage` (`salfa_solicitud_epp_v1`). **Descargar PDF** genera una hoja carta horizontal con el mismo formato de la planilla (encabezado con logo y código, rótulos celestes, grilla de 30 filas y bloque de firmas de Solicitante, Jefe de Oficina Técnica, Administrador de Obra y Jefe de Bodega en blanco), lista para subir a la plataforma de firma. No sube a Drive.
 
 **Nota:** `fatiga` es prototipo front-end puro — no envía datos a ningún servidor. `checklist`, `calor`, `energia-electrica`, `izaje-cargas`, `hombre-maquina`, `conduccion-vehiculos` y `gestion-sitio` sí suben de verdad su informe PDF a Drive una vez configurado el puente de Apps Script (ver más abajo, es el mismo para las siete); mientras no esté configurado, el botón "Sincronizar" se comporta como una cola local simulada.
 
