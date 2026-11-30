@@ -1,7 +1,7 @@
 {
-  "name": "Solicitud de Pedido Interno EPP — SIM",
-  "short_name": "Solicitud EPP",
-  "description": "Solicitud de Pedido Interno de EPP (ABT-BO-PE-001-R001) con descarga en PDF para firma.",
+  "name": "Solicitud Interna de Material (SIM)",
+  "short_name": "SIM",
+  "description": "Solicitud Interna de Material (SIM, ABT-BO-PE-001-R001) con descarga en PDF para firma.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
