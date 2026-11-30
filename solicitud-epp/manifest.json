@@ -1,7 +1,7 @@
 {
-  "name": "Solicitud Interna de Material (SIM)",
+  "name": "Solicitud Interna de Materiales (SIM)",
   "short_name": "SIM",
-  "description": "Solicitud Interna de Material (SIM, ABT-BO-PE-001-R001) con descarga en PDF para firma.",
+  "description": "Solicitud Interna de Materiales (SIM, ABT-BO-PE-001-R001) con descarga en PDF para firma.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
